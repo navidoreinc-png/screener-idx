@@ -8,7 +8,7 @@ def clean(o):
     if isinstance(o, (float, np.floating)): return None if o != o or abs(o) == np.inf else round(float(o), 4)
     if isinstance(o, np.integer): return int(o)
     return o
-def export(raw, R, K, reg, ex, nw, bt, rec, ih, acc, sim, yr, cat=None, folder="situs/data"):
+def export(raw, R, K, reg, ex, nw, bt, rec, ih, acc, sim, yr, cat=None, folder="situs/data", auto=()):
     os.makedirs(folder, exist_ok=True); p, B, F, sc = ex["p"], ex["B"], ex["F"], ex["score"]; m = p["ihsg"]
     def w(n, rows): open(f"{folder}/{n}.json", "w").write("[\n"+",\n".join(json.dumps(clean(r), ensure_ascii=False, separators=(",", ":")) for r in rows)+"\n]")
     w("regime", [{k: v for k, v in reg.items() if k not in ("checks", "stat")}]); w("syarat", reg["checks"])
@@ -19,6 +19,7 @@ def export(raw, R, K, reg, ex, nw, bt, rec, ih, acc, sim, yr, cat=None, folder="
     f = pd.DataFrame(dict(sektor=R.sektor.map(SEK).fillna("Lain"), d=R.ret20-(m.iloc[-1]/m.iloc[-21]-1))).groupby("sektor").d.agg(["median", "size"]).reset_index(); w("sektor", [dict(sektor=x.sektor, selisih=x["median"]*100, n=x["size"]) for _, x in f.sort_values("median", ascending=False).iterrows()])
     w("ujibeta", bt["beta"]); w("ujitahun", bt["tahunan"]); w("ujirobust", bt["robust"]); w("ujidividen", bt["dividen"]["kurva"])
     v = bt["dividen"]; w("ujidivstat", [dict(n=v["n"], sebelum=v["sebelum"]["rata"], sesudah=v["sesudah"]["rata"], t=v["sesudah"]["t"])])
+    w("katalisauto", list(auto))
     if cat is not None: w("catatan", cat.to_dict("records"))
     if os.path.exists("data/uji_bulanan.json"): w("ujibulanan", json.load(open("data/uji_bulanan.json")))
     w("rekomendasi", rec); w("rekihsg", ih); w("akurasi", acc); w("simulasi", sim); w("simtahun", yr)

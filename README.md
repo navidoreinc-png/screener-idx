@@ -32,6 +32,10 @@ Folder `situs/` adalah situs statis. Untuk melihatnya di komputer: `cd situs && 
 | tanggal_event | tanggal kepastian; kosong untuk tema atau kejutan |
 | tipe | `jadwal`, `tema`, atau `kejutan` |
 
+Setiap saham di screener sebaiknya punya minimal 2 katalis; log `screener.py` menyebut saham yang kurang. Katalis hilang sendiri setelah kedaluwarsa: jadwal 20 hari bursa sesudah tanggalnya, kejutan 60, tema 120 sejak `mulai`.
+
+**Kabar otomatis** (`katalis_auto` di `news.py`): setiap hari judul berita 45 hari terakhir dibaca untuk mencari buyback, dividen, kontrak, akuisisi, laba, ekspansi, rights issue, dan sanksi. Hasilnya tampil di halaman saham dan mengisi kekosongan di kartu rekomendasi, tetapi tidak ikut skor.
+
 Bobot jadwal naik saat rumor (3-20 hari sebelum), turun menjelang hari H, lalu berbalik setelah berita keluar.
 
 ## Data asing dan antrean bid/offer

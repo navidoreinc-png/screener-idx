@@ -184,12 +184,13 @@ def main():
     print("2/5 Menguji ulang aturan pada data historis..."); bt = backtest.run(raw); json.dump(bt, open(f"{OUT}/backtest.json", "w"))
     print("3/5 Membaca berita..."); nw = N.fetch_all([t for t in LQ45+CANDIDATES if t in LQ45 or ((info.get(t+".JK") or {}).get("marketCap") or 9e99) < CAP_MAX])
     R, K, reg, ex = run(raw, info, nw, pd.read_csv("catalysts.csv"), bt["calib"], idx_flow())
-    import horizon as H, situs
+    nw = N.lengkapi(nw, R.index); auto = N.katalis_auto(nw, R.index); import horizon as H, situs
     print("4/5 Menyetel model 1, 3, dan 6 bulan..."); M, Z, _, days = H.train(ex["p"], ex["B"], ex["F"], ex["score"]); sim, yr = H.simulate(raw, ex["p"], ex["F"], M, days, ex["score"])
     rec, ih = H.recommend(raw, info, R, K, reg, ex, M, Z, sim, tick); acc = [a for h in M for a in M[h]["acc"]]
     print("5/5 Menyimpan..."); save_xlsx(R, K, reg, bt, f"{OUT}/hasil_screener.xlsx", rec, acc); import catatan, shutil; cat = catatan.perbarui(raw, rec, reg["tanggal"]); reg.update(dibuat=pd.Timestamp.now(tz="Asia/Jakarta").isoformat(timespec="minutes"), lq45_sampai=LQ45_SAMPAI, katalis_terbaru=str(pd.read_csv("catalysts.csv").mulai.max()))
-    situs.export(raw, R, K, reg, ex, nw, bt, rec, ih, acc, sim, yr, cat); shutil.copy(f"{OUT}/hasil_screener.xlsx", "situs/hasil_screener.xlsx")
+    situs.export(raw, R, K, reg, ex, nw, bt, rec, ih, acc, sim, yr, cat, auto=auto); shutil.copy(f"{OUT}/hasil_screener.xlsx", "situs/hasil_screener.xlsx")
     print(pd.DataFrame(rec)[["horizon", "layer", "kode", "harga", "target", "stop"]].to_string(index=False))
+    jml = K.groupby("kode").size().add(pd.Series([a["kode"] for a in auto], dtype=object).value_counts(), fill_value=0); print("Saham dengan katalis kurang dari 2:", [k for k in R.index if K.kode.eq(k).sum() < 2] or "tidak ada", "| setelah berita otomatis:", [k for k in R.index if jml.get(k, 0) < 2] or "tidak ada")
     json.dump(dict(regime=reg, saham=json.loads(R.reset_index(names="kode").to_json(orient="records")), katalis=json.loads(K.to_json(orient="records"))), open(f"{OUT}/result.json", "w"), ensure_ascii=False)
     print(f"\n{reg['tanggal']}  IHSG {reg['ihsg']:.0f}  regime {reg['label']} ({reg['skor']}/5), peluang naik {reg['p_naik']:.0f}%, porsi saham maks {reg['eksposur']}%")
     for lay in ("LQ45", "Layer 2"): print(f"\n{lay}\n", R[R.layer == lay].head(10)[["sinyal", "skor", "close", "e_total", "lo", "hi", "p_outperform", "beta_val", "stop", "target"]].round(1).to_string())
