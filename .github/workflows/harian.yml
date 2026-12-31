@@ -1,0 +1,53 @@
+name: Perbarui screener harian
+
+on:
+  schedule:
+    - cron: "23 10 * * 1-5"   # 17.23 WIB, Senin-Jumat
+    - cron: "23 13 * * 1-5"   # 20.23 WIB, cadangan bila yang pertama gagal atau Yahoo terlambat
+  workflow_dispatch:           # tombol "Run workflow"
+  push:
+    branches: [main]
+    paths: [catalysts.csv, universe.py, "*.py", "situs/index.html"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: harian
+  cancel-in-progress: false
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Hitung ulang
+        run: python screener.py
+      - name: Simpan catatan rekomendasi
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catatan data/info.json
+          git diff --cached --quiet || git commit -m "Data $(date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: situs
+      - name: Terbitkan situs
+        id: deploy
+        uses: actions/deploy-pages@v5

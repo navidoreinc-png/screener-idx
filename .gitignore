@@ -1,0 +1,5 @@
+__pycache__/
+output/
+situs/data/
+situs/hasil_screener.xlsx
+idx_summary/*.xlsx

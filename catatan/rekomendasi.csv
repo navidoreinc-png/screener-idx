@@ -1,0 +1,26 @@
+tanggal,hari,horizon,layer,kode,nama,harga,target,stop,perkiraan,versi,status,tgl_masuk,harga_masuk,tgl_keluar,harga_keluar,hasil,ihsg,hari_ke
+2026-12-29,20,1 bulan,LQ45,INDF,PT Indofood Sukses Makmur Tbk,7275.0,7925.0,6625.0,0.727,v1,Berjalan,2026-12-30,7275.0,2026-12-30,7275.0,-0.6,0.0,0.0
+2026-12-29,20,1 bulan,LQ45,ICBP,PT Indofood CBP Sukses Makmur Tbk,7025.0,7725.0,6325.0,0.372,v1,Berjalan,2026-12-30,6975.0,2026-12-30,6975.0,-0.6,0.0,0.0
+2026-12-29,20,1 bulan,Layer 2,ACES,PT Aspirasi Hidup Indonesia Tbk,378.0,410.0,346.0,0.825,v1,Berjalan,2026-12-30,376.0,2026-12-30,376.0,-0.6,0.0,0.0
+2026-12-29,20,1 bulan,Layer 2,MARK,PT Mark Dynamics Indonesia Tbk,1000.0,1100.0,900.0,0.398,v1,Berjalan,2026-12-30,1010.0,2026-12-30,1010.0,-0.6,0.0,0.0
+2026-12-29,20,1 bulan,Layer 2,AUTO,PT Astra Otoparts Tbk,2760.0,2970.0,2550.0,0.113,v1,Berjalan,2026-12-30,2800.0,2026-12-30,2800.0,-0.6,0.0,0.0
+2026-12-29,20,1 bulan,Layer 2,INTP,PT Indocement Tunggal Prakarsa Tbk,5875.0,6475.0,5275.0,0.083,v1,Berjalan,2026-12-30,5925.0,2026-12-30,5925.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,LQ45,INDF,PT Indofood Sukses Makmur Tbk,7275.0,8400.0,6425.0,2.352,v1,Berjalan,2026-12-30,7275.0,2026-12-30,7275.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,LQ45,ICBP,PT Indofood CBP Sukses Makmur Tbk,7025.0,8250.0,6100.0,1.937,v1,Berjalan,2026-12-30,6975.0,2026-12-30,6975.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,LQ45,AKRA,PT AKR Corporindo Tbk,1240.0,1475.0,1065.0,1.012,v1,Berjalan,2026-12-30,1260.0,2026-12-30,1260.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,LQ45,ELSA,PT Elnusa Tbk,585.0,715.0,488.0,1.113,v1,Berjalan,2026-12-30,585.0,2026-12-30,585.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,Layer 2,AUTO,PT Astra Otoparts Tbk,2760.0,3120.0,2490.0,1.492,v1,Berjalan,2026-12-30,2800.0,2026-12-30,2800.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,Layer 2,INTP,PT Indocement Tunggal Prakarsa Tbk,5875.0,6925.0,5075.0,1.636,v1,Berjalan,2026-12-30,5925.0,2026-12-30,5925.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,Layer 2,ACES,PT Aspirasi Hidup Indonesia Tbk,378.0,434.0,336.0,2.446,v1,Berjalan,2026-12-30,376.0,2026-12-30,376.0,-0.6,0.0,0.0
+2026-12-29,60,3 bulan,Layer 2,MARK,PT Mark Dynamics Indonesia Tbk,1000.0,1175.0,865.0,1.798,v1,Berjalan,2026-12-30,1010.0,2026-12-30,1010.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,LQ45,INDF,PT Indofood Sukses Makmur Tbk,7275.0,8850.0,6100.0,3.706,v1,Berjalan,2026-12-30,7275.0,2026-12-30,7275.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,LQ45,ICBP,PT Indofood CBP Sukses Makmur Tbk,7025.0,8750.0,5725.0,3.133,v1,Berjalan,2026-12-30,6975.0,2026-12-30,6975.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,LQ45,AKRA,PT AKR Corporindo Tbk,1240.0,1570.0,990.0,1.689,v1,Berjalan,2026-12-30,1260.0,2026-12-30,1260.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,LQ45,ERAA,PT Erajaya Swasembada Tbk,472.0,605.0,374.0,2.054,v1,Berjalan,2026-12-30,474.0,2026-12-30,474.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,Layer 2,INTP,PT Indocement Tunggal Prakarsa Tbk,5875.0,7350.0,4760.0,3.07,v1,Berjalan,2026-12-30,5925.0,2026-12-30,5925.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,Layer 2,ACES,PT Aspirasi Hidup Indonesia Tbk,378.0,458.0,318.0,4.049,v1,Berjalan,2026-12-30,376.0,2026-12-30,376.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,Layer 2,AUTO,PT Astra Otoparts Tbk,2760.0,3270.0,2380.0,2.446,v1,Berjalan,2026-12-30,2800.0,2026-12-30,2800.0,-0.6,0.0,0.0
+2026-12-29,120,6 bulan,Layer 2,AALI,PT Astra Agro Lestari Tbk,9125.0,10800.0,7875.0,2.018,v1,Berjalan,2026-12-30,9250.0,2026-12-30,9250.0,-0.6,0.0,0.0
+2026-12-30,60,3 bulan,Layer 2,BTPS,PT Bank BTPN Syariah Tbk,1095.0,1240.0,985.0,1.216,v2,Menunggu,,,,,,,
+2026-12-30,120,6 bulan,LQ45,ELSA,PT Elnusa Tbk,585.0,765.0,448.0,1.921,v2,Menunggu,,,,,,,
+2026-12-30,120,6 bulan,Layer 2,MARK,PT Mark Dynamics Indonesia Tbk,1010.0,1265.0,820.0,2.687,v2,Menunggu,,,,,,,
