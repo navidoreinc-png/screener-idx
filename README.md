@@ -60,3 +60,5 @@ Kalau data Yahoo tidak lengkap, proses berhenti dan situs lama dibiarkan. Lewat 
 `catatan/rekomendasi.csv` diisi otomatis. Jangan diubah manual, karena itulah bukti rekam jejaknya.
 
 Yang tetap dirawat manual: `catalysts.csv` dan daftar LQ45 beserta `LQ45_SAMPAI` di `universe.py`. Mengubah file itu di GitHub langsung memicu hitung ulang.
+
+Sebelum menaikkan perubahan, jalankan `python cek_katalis.py` untuk memeriksa formatnya.
